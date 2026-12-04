@@ -1,0 +1,142 @@
+:root {
+  color-scheme: dark;
+  background: #05070a;
+  color: #f4ecdc;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #05070a;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#screen {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
+  background: #05070a;
+}
+
+#controls {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  background:
+    linear-gradient(180deg, #d7e0e7 0%, #8e99a3 18%, #66727c 60%, #3e474f 100%);
+  color: #141a20;
+  border-top: 2px solid rgba(255, 255, 255, 0.45);
+  flex-wrap: wrap;
+}
+
+body[data-demo="1"] #controls { display: none; }
+
+#controls button, #controls select {
+  font: 600 13px "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #1c242c;
+  color: #f4ecdc;
+  border: 1px solid #0e1216;
+  border-radius: 4px;
+  padding: 8px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 0 rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+#controls button[aria-pressed="true"], #controls button.active {
+  background: #143024;
+  color: #d6ffb0;
+}
+
+#controls select { padding: 7px 8px; }
+
+#controls .compare {
+  margin-left: auto;
+  font: 500 13px "IBM Plex Mono", monospace;
+  color: #1a1208;
+}
+
+#explain {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 8, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  padding: 32px;
+}
+
+#explain[hidden] { display: none; }
+
+.explain-card {
+  max-width: 720px;
+  max-height: min(80vh, 760px);
+  overflow: auto;
+  background: #10160f;
+  color: #f4ecdc;
+  border: 1px solid rgba(198, 255, 154, 0.45);
+  border-radius: 12px;
+  padding: 28px 32px 32px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.explain-card .kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffb03a;
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.explain-card h2 {
+  font-weight: 600;
+  font-size: 32px;
+  margin: 0 0 12px;
+}
+
+.explain-card h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+}
+
+.explain-card p, .explain-card li {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.explain-card a { color: #c6ff9a; }
+
+.explain-card .file { font-family: "IBM Plex Mono", monospace; }
+
+.explain-card button {
+  font: 600 13px "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #143024;
+  color: #d6ffb0;
+  border: 1px solid rgba(198, 255, 154, 0.4);
+  border-radius: 4px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
